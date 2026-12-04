@@ -1,0 +1,60 @@
+.case-study {
+  border: 1px solid #dadada;
+  border-radius: 8px;
+  padding: 24px;
+  background-color: var(--background-color);
+}
+
+.case-study .case-study-meta {
+  margin: 0 0 16px;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+}
+
+.case-study .case-study-image {
+  line-height: 0;
+  margin-bottom: 16px;
+}
+
+.case-study .case-study-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.case-study .case-study-story {
+  display: grid;
+  gap: 16px;
+}
+
+.case-study .case-study-story h3 {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-xs);
+}
+
+.case-study .case-study-story p {
+  margin: 0;
+}
+
+.case-study .case-study-tags {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-study .case-study-tags li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--light-color);
+  font-size: var(--body-font-size-xs);
+}
+
+@media (width >= 900px) {
+  .case-study .case-study-story {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
