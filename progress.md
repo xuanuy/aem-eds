@@ -18,13 +18,26 @@ preview https://main--aem-eds--xuanuy.aem.page/ , live https://main--aem-eds--xu
 - 2026-12-06: paste-ready content for nav, footer, index, 3 case-study pages and library rows:
   `../eds-learning/content/site-content.html`.
 
+- 2026-12-06: DA MCP added at project scope (`.mcp.json` in this repo, untracked). Owner wants MCP
+  loaded only when working here (not user scope). Session moved to this folder.
+
 ## Next
-- Connect DA MCP (project scope, this folder):
-  `claude mcp add --transport http da https://mcp.adobeaemcloud.com/adobe/mcp/da --scope project`, then `/mcp` login.
+- Owner: `/mcp` → `da` → Adobe login; then says "da ok".
 - With DA MCP: write /nav, /footer, /index, /case-studies/*, /library/blocks/{cert-badges,cards},
   update sheet /library/blocks. MCP has no preview/publish tool: owner previews/publishes.
 - Push bee60bc when owner asks.
 
-## Open questions
-- blocks/case-study/case-study.css shows as modified: CRLF line endings only (edited on Windows?).
-  Ask owner before normalising.
+## Open questions (ask owner)
+- blocks/case-study/case-study.css shows as modified: CRLF line endings only. Normalise to LF?
+- `.mcp.json`: commit or add to .gitignore?
+- Site names real clients (NGS, EDB, EMA, CAG): owner to confirm no NDA issue before publishing.
+
+## Reference
+- DA MCP tools: da_list_sources, da_get_source, da_create_source, da_update_source, da_delete_source,
+  da_copy_content, da_move_content, da_get_versions, da_lookup_media, da_lookup_fragment
+  (https://www.aem.live/docs/ew/authoring/mcp). No preview/publish tool.
+- DA library gotcha: config tab `library` needs headers on ROW 1 (horizontal); sheets must be Published
+  (relative paths resolve to main--aem-eds--xuanuy.aem.live). Source: adobe/da-live
+  blocks/edit/da-library/helpers/helpers.js.
+- Paste-ready content (source of truth for the site text): ../eds-learning/content/site-content.html
+- Library setup guide: ../eds-learning/library/library-setup.html
