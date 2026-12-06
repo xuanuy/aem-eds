@@ -25,16 +25,19 @@ preview https://main--aem-eds--xuanuy.aem.page/ , live https://main--aem-eds--xu
   /library/blocks/{cert-badges,cards}; sheet /library/blocks now has 3 rows.
 
 ## Next
-- Owner reviews pages in da.live, then preview + publish (MCP can do it:
-  da_preview_content / da_publish_content). Sheet /library/blocks must be Published.
+- Owner previews + publishes in da.live UI (MCP preview fails, see blocker): nav, footer, index,
+  3 case-studies, library/blocks/{cert-badges,cards}, sheet /library/blocks (must be Published).
 - Push bee60bc when owner asks.
 
 ## Open questions (ask owner)
-- `.mcp.json`: commit or add to .gitignore?
+- Blocker 2026-12-06: da_preview_content returns `Admin API Error (403) [admin] not authorized` for
+  every path (admin.hlx.page status without auth = 401). Cause not verified: likely the MCP IMS token
+  is not authorized for the site's admin API (site access/role config). Not documented on aem.live MCP page.
 
 ## Decisions
 - 2026-12-06: naming real clients (NGS, EDB, EMA, CAG) is fine, no NDA issue (owner).
 - 2026-12-06: line endings LF.
+- 2026-12-06: `.mcp.json` committed (ac28dd3); no secrets in it.
 
 ## Reference
 - DA MCP tools: da_list_sources, da_get_source, da_create_source, da_update_source, da_delete_source,
