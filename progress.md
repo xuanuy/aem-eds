@@ -20,22 +20,30 @@ preview https://main--aem-eds--xuanuy.aem.page/ , live https://main--aem-eds--xu
 
 - 2026-12-06: DA MCP added at project scope (`.mcp.json` in this repo, untracked). Owner wants MCP
   loaded only when working here (not user scope). Session moved to this folder.
+- 2026-12-06: via DA MCP wrote sources (NOT previewed/published yet): /nav, /footer, /index,
+  /case-studies/{national-gallery-singapore,government-portals,document-management},
+  /library/blocks/{cert-badges,cards}; sheet /library/blocks now has 3 rows.
 
 ## Next
-- Owner: `/mcp` → `da` → Adobe login; then says "da ok".
-- With DA MCP: write /nav, /footer, /index, /case-studies/*, /library/blocks/{cert-badges,cards},
-  update sheet /library/blocks. MCP has no preview/publish tool: owner previews/publishes.
+- Owner reviews pages in da.live, then preview + publish (MCP can do it:
+  da_preview_content / da_publish_content). Sheet /library/blocks must be Published.
 - Push bee60bc when owner asks.
 
 ## Open questions (ask owner)
-- blocks/case-study/case-study.css shows as modified: CRLF line endings only. Normalise to LF?
 - `.mcp.json`: commit or add to .gitignore?
-- Site names real clients (NGS, EDB, EMA, CAG): owner to confirm no NDA issue before publishing.
+
+## Decisions
+- 2026-12-06: naming real clients (NGS, EDB, EMA, CAG) is fine, no NDA issue (owner).
+- 2026-12-06: line endings LF.
 
 ## Reference
 - DA MCP tools: da_list_sources, da_get_source, da_create_source, da_update_source, da_delete_source,
-  da_copy_content, da_move_content, da_get_versions, da_lookup_media, da_lookup_fragment
-  (https://www.aem.live/docs/ew/authoring/mcp). No preview/publish tool.
+  da_copy_content, da_move_content, da_get_versions, da_get_version, da_create_version,
+  da_lookup_media, da_lookup_fragment, da_upload_media, da_preview_content, da_publish_content,
+  da_unpreview_content, da_unpublish_content (https://www.aem.live/docs/ew/authoring/mcp).
+- DA source HTML format: `<body><header></header><main><div>section</div>...</main><footer></footer></body>`;
+  block = `<div class="name"><div><div>cell</div>...</div></div>`; sheet source = JSON
+  `{data:[...], ":type":"sheet", ":sheetname":"data"}`.
 - DA library gotcha: config tab `library` needs headers on ROW 1 (horizontal); sheets must be Published
   (relative paths resolve to main--aem-eds--xuanuy.aem.live). Source: adobe/da-live
   blocks/edit/da-library/helpers/helpers.js.
