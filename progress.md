@@ -24,6 +24,11 @@ preview https://main--aem-eds--xuanuy.aem.page/ , live https://main--aem-eds--xu
   /case-studies/{national-gallery-singapore,government-portals,document-management},
   /library/blocks/{cert-badges,cards}; sheet /library/blocks now has 3 rows.
 
+- 2026-12-06: own "consultant" theme (no official EDS theme gallery exists): tokens in
+  styles/styles.css (navy ink, blue accent, radius/shadow), intro styling for first section with h1,
+  accent bar on h2, link-list rows; restyled header (sticky blur, LinkedIn pill), cards, case-study,
+  cert-badges, footer (dark). Local drafts: drafts/{home,case,nav,footer}.plain.html.
+
 ## Next
 - Owner previews + publishes in da.live UI (MCP preview fails, see blocker): nav, footer, index,
   3 case-studies, library/blocks/{cert-badges,cards}, sheet /library/blocks (must be Published).

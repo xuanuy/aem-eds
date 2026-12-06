@@ -3,17 +3,41 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 16px;
 }
 
 .cert-badges li {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  border-left: 4px solid var(--link-color);
-  background-color: var(--light-color);
+  gap: 6px;
+  padding: 20px 20px 20px 64px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-m);
+  background-color: var(--background-color);
+}
+
+/* badge mark */
+.cert-badges li::before {
+  content: '✓';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--link-color);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cert-badges li strong {
+  color: var(--ink-color);
+  line-height: 1.35;
 }
 
 .cert-badges li span {
@@ -22,5 +46,13 @@
 }
 
 .cert-badges li.cert-badges-past {
-  border-left-color: #dadada;
+  background-color: var(--light-color);
+}
+
+.cert-badges li.cert-badges-past::before {
+  background-color: #c3cad6;
+}
+
+.cert-badges li.cert-badges-past strong {
+  color: var(--dark-color);
 }

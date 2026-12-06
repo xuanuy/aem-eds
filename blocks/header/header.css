@@ -1,6 +1,8 @@
 /* header and nav layout */
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: rgb(255 255 255 / 88%);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border-color);
   width: 100%;
   z-index: 2;
   position: fixed;
@@ -32,14 +34,14 @@ header nav[aria-expanded='true'] {
 
 @media (width >= 900px) {
   header .nav-wrapper {
-    position: relative;
+    position: fixed;
   }
 
   header nav {
     display: flex;
     justify-content: space-between;
     gap: 0 32px;
-    max-width: 1264px;
+    max-width: 1184px;
     padding: 0 32px;
   }
 }
@@ -138,9 +140,12 @@ header nav[aria-expanded='true'] .nav-hamburger-icon::after {
 header .nav-brand {
   grid-area: brand;
   flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
+  font-size: var(--heading-font-size-xs);
   font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1;
+  color: var(--ink-color);
+  white-space: nowrap;
 }
 
 header nav .nav-brand img {
@@ -170,6 +175,7 @@ header nav .nav-sections ul {
 
 header nav .nav-sections ul > li {
   font-weight: 500;
+  color: var(--dark-color);
 }
 
 header nav .nav-sections .nav-drop > button {
@@ -218,14 +224,15 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 
 @media (width >= 900px) {
   header nav .nav-sections {
-    display: block;
     visibility: visible;
     white-space: nowrap;
+    display: flex;
+    justify-content: flex-end;
   }
 
   header nav .nav-sections ul {
     display: flex;
-    gap: 24px;
+    gap: 32px;
     margin: 0;
   }
 
@@ -267,7 +274,28 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
   }
 }
 
-/* tools */
+/* tools: right-side link rendered as an outlined pill */
 header nav .nav-tools {
   grid-area: tools;
+}
+
+header nav .nav-tools a:any-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--ink-color);
+  border-radius: 999px;
+  font-size: var(--body-font-size-xs);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header nav .nav-tools a:hover {
+  background-color: var(--ink-color);
+  color: #fff;
+  text-decoration: none;
+}
+
+header nav .nav-sections ul > li > a:hover {
+  color: var(--link-color);
+  text-decoration: none;
 }
